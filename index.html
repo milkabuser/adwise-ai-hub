@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#15191e">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow">
   <title>ADWISE AI Skills Hub</title>
   <meta name="description" content="Готовые запросы, агенты и чек-листы для команды ADWISE">
@@ -14,66 +14,32 @@
   <link rel="apple-touch-icon" href="assets/new_logo_yellow_square.png">
   <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1b1d03da">
+  <link rel="stylesheet" href="style.css?v=4ba356bb">
 </head>
 <body>
   <a class="skip" href="#catalog">К каталогу</a>
 
-  <div class="announce">
-    <div class="shell announce-inner">
-      <span>Новое, 26 декабря</span>
-      <a href="#check">Чек-лист перед сдачей теперь с отметками</a>
-    </div>
-  </div>
-
   <header class="header" id="top">
     <div class="shell nav">
-      <a class="brand" href="#top" aria-label="ADWISE AI Skills Hub, наверх">
+      <a class="brand" href="#top" aria-label="ADWISE AI Skills Hub">
         <img src="assets/new_logo.png" alt="ADWISE" width="59" height="30">
         <span class="nav-divider" aria-hidden="true"></span>
         <span class="brand-sub">AI Skills Hub</span>
       </a>
-      <nav class="nav-links" aria-label="Разделы страницы">
-        <a href="#catalog">Каталог</a>
-        <a href="#how">Как пользоваться</a>
-        <a href="https://adwise.ru/" target="_blank" rel="noreferrer">adwise.ru ↗</a>
-      </nav>
-      <a class="btn btn-primary" href="#catalog" data-find>Найти<span class="wide">&nbsp;инструмент</span></a>
+      <a class="nav-ext" href="https://adwise.ru/" target="_blank" rel="noreferrer">adwise.ru ↗</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <h1>ИИ-инструменты для команды<span class="accent-dot">.</span></h1>
-          <p class="hero-lead">Готовые запросы, агенты и чек-листы агентства. Откройте нужный, скопируйте текст в рабочий ИИ-чат и приложите свой макет или бриф.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#catalog">Выбрать инструмент</a>
-            <a class="btn-ghost" href="#how">Как пользоваться</a>
-          </div>
-        </div>
-
-        <aside class="hero-board" aria-labelledby="board-title">
-          <h2 class="board-title" id="board-title">С чего начать</h2>
-          <div class="board-list"><a class="board-item" href="#brief"><span class="board-when">Пришёл новый бриф</span><strong>Проверить бриф перед стартом</strong></a><a class="board-item" href="#resize"><span class="board-when">Согласован ключевой визуал</span><strong>Адаптировать КВ под разные форматы</strong></a><a class="board-item" href="#check"><span class="board-when">Макет готов к отправке</span><strong>Проверить результат перед сдачей</strong></a></div>
-        </aside>
+      <div class="shell">
+        <h1>ИИ-инструменты команды<span class="accent-dot">.</span></h1>
+        <p class="hero-lead">Откройте карточку, скопируйте запрос в рабочий ИИ-чат и приложите макет или бриф.</p>
       </div>
     </section>
 
-    <section class="catalog-band" id="catalog" aria-labelledby="catalog-title">
+    <section class="catalog-band" id="catalog" aria-label="Каталог инструментов">
       <div class="shell">
-        <div class="section-head">
-          <div>
-            <h2 id="catalog-title">Каталог инструментов</h2>
-            <p class="legend">
-              <span><b class="state beta">Бета</b> можно брать в работу, результат проверяйте</span>
-              <span><b class="state">Демо</b> сначала попробуйте на примере</span>
-            </p>
-          </div>
-          <div class="total" role="status">Найдено <strong id="resultCount">7</strong></div>
-        </div>
-
         <div class="catalog-controls">
           <div class="filters" role="group" aria-label="Направление">
             <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все <span>7</span></button>
@@ -81,74 +47,34 @@
           </div>
           <label class="search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-            <span class="sr-only">Поиск по каталогу</span>
-            <input id="search" type="search" placeholder="Например, ресайзы или бриф" autocomplete="off">
+            <span class="sr-only">Поиск по инструментам</span>
+            <input id="search" type="search" placeholder="Поиск по инструментам" autocomplete="off">
           </label>
         </div>
 
         <div class="cards" id="cards"><noscript>Чтобы увидеть каталог, включите JavaScript.</noscript></div>
-      </div>
-    </section>
 
-    <section class="how-band" id="how" aria-labelledby="how-title">
-      <div class="shell how-grid">
-        <div class="how-intro">
-          <h2 id="how-title">Как пользоваться<span class="accent-dot">.</span></h2>
-          <p>Понадобятся рабочий ИИ-чат и пара минут, чтобы проверить ответ.</p>
-        </div>
-        <div class="how-right">
-          <ol class="how-steps">
-            <li class="step-card">
-              <strong>Откройте инструмент</strong>
-              <p>Внутри короткая инструкция и готовый текст.</p>
-            </li>
-            <li class="step-card">
-              <strong>Добавьте материалы</strong>
-              <p>Вставьте текст в ИИ-чат и приложите макет, бриф или требования площадки.</p>
-            </li>
-            <li class="step-card">
-              <strong>Проверьте ответ</strong>
-              <p>Сверьте цифры, надписи и детали продукта с оригиналом. В них ИИ ошибается чаще всего.</p>
-            </li>
-          </ol>
-          <p class="how-note"><strong>Материалы клиента.</strong> До публикации макет закрыт для посторонних. Спросите у аккаунта, можно ли загружать его в ИИ-сервис.</p>
+        <div class="catalog-foot">
+          <p>До публикации макет клиента закрыт — уточните у аккаунта, можно ли загружать его в ИИ.</p>
+          <p>Нужен новый инструмент? Напишите в рабочий чат.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="shell footer-grid">
+    <div class="shell footer-row">
       <div class="footer-brand">
-        <img src="assets/new_logo_yellow.png" alt="ADWISE" width="59" height="30">
-        <p>Знаем, что делать. Вместе.</p>
+        <img src="assets/new_logo_yellow.png" alt="ADWISE" width="47" height="24">
+        <span>Внутренняя база команды</span>
       </div>
-      <div class="footer-col">
-        <h3>Разделы</h3>
-        <a href="#catalog">Каталог инструментов</a>
-        <a href="#how">Как пользоваться</a>
-      </div>
-      <div class="footer-col">
-        <h3>Направления</h3>
-        <a href="#catalog" data-jump-filter="production">Продакшн</a>
-        <a href="#catalog" data-jump-filter="analysis">Анализ</a>
-        <a href="#catalog" data-jump-filter="clients">Клиенты</a>
-      </div>
-      <div class="footer-col">
-        <h3>Агентство</h3>
-        <a href="https://adwise.ru/" target="_blank" rel="noreferrer">adwise.ru ↗</a>
-        <a href="#top">Наверх ↑</a>
-      </div>
-    </div>
-    <div class="shell footer-bottom">
-      <span>Внутренняя база команды ADWISE</span>
-      <span>Обновлено 26 декабря 2026</span>
+      <span class="footer-date">Обновлено 26 декабря 2026</span>
     </div>
   </footer>
 
   <dialog id="modal" aria-labelledby="modal-title"></dialog>
 
   <script src="catalog.js?v=e5811cee"></script>
-  <script src="app.js?v=53e01918"></script>
+  <script src="app.js?v=4f77bd61"></script>
 </body>
 </html>

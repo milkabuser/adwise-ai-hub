@@ -14,8 +14,8 @@
     html: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
   };
 
-  const cards = $('#cards'), search = $('#search'), count = $('#resultCount'), modal = $('#modal');
-  let active = 'all';
+  const cards = $('#cards'), search = $('#search'), modal = $('#modal');
+  let active = 'all', lastFocus = null;
 
   // --- Поиск: слова в любом порядке, без учёта окончаний и «ё» ---
   const ENDING = /(?:ами|ями|ого|его|ому|ему|ыми|ими|ить|ать|ять|еть|ов|ев|ей|ой|ий|ый|ая|яя|ое|ее|ые|ие|ам|ям|ах|ях|ом|ем|[ыиаяуюеоьй])$/;
@@ -33,7 +33,7 @@
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true">${ICONS[t.id] || ICONS.brief}</svg></span>
         <span class="state ${t.stateKey}">${esc(t.state)}</span>
       </div>
-      <p class="caption">${esc(t.kind)}, ${esc(t.categoryLabel.toLowerCase())}</p>
+      <p class="caption">${esc(t.kind)} · ${esc(t.categoryLabel.toLowerCase())}</p>
       <h3>${esc(t.title)}</h3>
       <p class="description">${esc(t.what)}</p>
       <div class="output"><span class="label">На выходе</span><p>${esc(t.output)}</p></div>
@@ -46,15 +46,10 @@
   function render() {
     const query = words(search.value);
     const found = tools.filter(t => (active === 'all' || t.category === active) && matches(t, query));
-    count.textContent = found.length;
-    const empty = found.length ? '' : `
-      <div class="empty"><strong>Ничего не нашлось.</strong> Попробуйте другое слово.
-        <button type="button" class="link" data-reset>Показать все инструменты</button></div>`;
-    cards.innerHTML = empty + found.map(card).join('') + `
-      <aside class="ask">
-        <strong>Нет нужного инструмента?</strong>
-        <p>Напишите в рабочий чат, какую задачу повторяете чаще всего. Из таких задач собираем следующие.</p>
-      </aside>`;
+    cards.innerHTML = found.length
+      ? found.map(card).join('')
+      : `<div class="empty"><strong>Ничего не нашлось.</strong> Попробуйте другое слово.
+          <button type="button" class="link" data-reset>Показать все инструменты</button></div>`;
   }
 
   function setFilter(next) {
@@ -68,19 +63,12 @@
   }
 
   $$('.filter').forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
-  $$('[data-jump-filter]').forEach(link => link.addEventListener('click', () => {
-    search.value = '';
-    setFilter(link.dataset.jumpFilter);
-  }));
   search.addEventListener('input', render);
   cards.addEventListener('click', event => {
     if (!event.target.closest('[data-reset]')) return;
     search.value = '';
     setFilter('all');
     search.focus();
-  });
-  $('[data-find]').addEventListener('click', () => {
-    if (matchMedia('(hover: hover)').matches) search.focus({preventScroll: true});
   });
 
   // --- Отметки в чек-листах живут в этом браузере ---
@@ -162,7 +150,7 @@
     modal.innerHTML = `
       <div class="modal-head">
         <span class="state ${tool.stateKey}">${esc(tool.state)}</span>
-        <span class="caption">${esc(tool.kind)}, ${esc(tool.categoryLabel.toLowerCase())}</span>
+        <span class="caption">${esc(tool.kind)} · ${esc(tool.categoryLabel.toLowerCase())}</span>
         <button type="button" class="close" aria-label="Закрыть">×</button>
       </div>
       <div class="modal-body">
@@ -192,7 +180,10 @@
       timer = setTimeout(() => { button.textContent = label; }, 2000);
     });
     $('.close', modal).addEventListener('click', shut);
-    if (!modal.open) modal.showModal();
+    if (!modal.open) {
+      lastFocus = document.activeElement;
+      modal.showModal();
+    }
     $('.modal-body', modal).scrollTop = 0;
   }
 
@@ -204,6 +195,8 @@
   }
   function clearHash() {
     if (tools.some(t => '#' + t.id === location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll: true});
+    lastFocus = null;
   }
   function shut() { modal.close(); clearHash(); }
   modal.addEventListener('click', event => { if (event.target === modal) shut(); });
