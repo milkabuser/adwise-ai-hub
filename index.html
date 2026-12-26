@@ -3,37 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#000710">
-  <title>ADWISE - AI Skills Hub</title>
-  <meta name="description" content="Внутренняя база ИИ-инструментов, скиллов и шаблонов команды ADWISE">
+  <meta name="theme-color" content="#15191e">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ADWISE AI Skills Hub</title>
+  <meta name="description" content="Готовые запросы, агенты и чек-листы для команды ADWISE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ADWISE AI Skills Hub">
+  <meta property="og:description" content="Готовые запросы, агенты и чек-листы для команды ADWISE">
   <link rel="icon" type="image/png" href="assets/new_logo_square.png">
   <link rel="apple-touch-icon" href="assets/new_logo_yellow_square.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1b1d03da">
 </head>
 <body>
+  <a class="skip" href="#catalog">К каталогу</a>
+
   <div class="announce">
     <div class="shell announce-inner">
-      <span>Внутренняя база ИИ-инструментов ADWISE</span>
-      <a href="#catalog">6 готовых скиллов и шаблонов для работы -></a>
+      <span>Новое, 26 декабря</span>
+      <a href="#check">Чек-лист перед сдачей теперь с отметками</a>
     </div>
   </div>
 
   <header class="header" id="top">
     <div class="shell nav">
-      <a class="brand" href="#top" aria-label="ADWISE - на главную">
-        <img src="assets/new_logo.png" alt="ADWISE">
+      <a class="brand" href="#top" aria-label="ADWISE AI Skills Hub, наверх">
+        <img src="assets/new_logo.png" alt="ADWISE" width="59" height="30">
         <span class="nav-divider" aria-hidden="true"></span>
         <span class="brand-sub">AI Skills Hub</span>
       </a>
-      <nav class="nav-links" aria-label="Навигация">
+      <nav class="nav-links" aria-label="Разделы страницы">
         <a href="#catalog">Каталог</a>
-        <a href="#how">Как это работает</a>
+        <a href="#how">Как пользоваться</a>
         <a href="https://adwise.ru/" target="_blank" rel="noreferrer">adwise.ru ↗</a>
       </nav>
-      <a class="btn btn-primary nav-cta" href="#catalog">Открыть каталог</a>
+      <a class="btn btn-primary" href="#catalog" data-find>Найти<span class="wide">&nbsp;инструмент</span></a>
     </div>
   </header>
 
@@ -41,116 +46,72 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>ADWISE AI SKILLS HUB</span></div>
           <h1>ИИ-инструменты для команды<span class="accent-dot">.</span></h1>
-          <p class="hero-lead">Рабочие скиллы, шаблоны агентов и чек-листы агентства в одном месте. Выберите задачу, скачайте нужный файл и подключите в свой рабочий ИИ-чат.</p>
+          <p class="hero-lead">Готовые запросы, агенты и чек-листы агентства. Откройте нужный, скопируйте текст в рабочий ИИ-чат и приложите свой макет или бриф.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#catalog">Выбрать инструмент</a>
-            <a class="btn-ghost" href="#how"><span class="ghost-mark" aria-hidden="true">-></span> Как это работает</a>
-          </div>
-          <div class="hero-stats" aria-label="Сводка каталога">
-            <div><strong>06</strong><span>готовых инструментов</span></div>
-            <div><strong>03</strong><span>направления работы</span></div>
-            <div><strong>ZIP / TXT / MD</strong><span>скачивание напрямую</span></div>
+            <a class="btn-ghost" href="#how">Как пользоваться</a>
           </div>
         </div>
 
-        <aside class="hero-board" aria-label="Превью каталога ADWISE">
-          <div class="board-head">
-            <span class="board-title">Рабочий набор агентства</span>
-            <span class="board-pill">Обновлено</span>
-          </div>
-          <div class="board-list">
-            <a class="board-item active" href="#catalog" data-jump-filter="production">
-              <div class="board-item-top">
-                <span class="board-tag">Продакшн</span>
-                <span class="board-ver">Бета 0.1</span>
-              </div>
-              <strong>Адаптировать КВ под форматы</strong>
-              <span>Мастер 16:9 в Figma -> пакет ресайзов</span>
-            </a>
-            <a class="board-item" href="#catalog" data-jump-filter="analysis">
-              <div class="board-item-top">
-                <span class="board-tag">Анализ</span>
-                <span class="board-ver">Демо 0.1</span>
-              </div>
-              <strong>Проверить бриф перед стартом</strong>
-              <span>Интерактивный разбор и вопросы клиенту</span>
-            </a>
-            <a class="board-item" href="#catalog" data-jump-filter="clients">
-              <div class="board-item-top">
-                <span class="board-tag">Клиенты</span>
-                <span class="board-ver">Демо 0.1</span>
-              </div>
-              <strong>Проверить материал по клиенту</strong>
-              <span>Шаблон ревьюера по правилам бренда</span>
-            </a>
-          </div>
-          <div class="board-foot">
-            <span>Без лишних статусов и воды</span>
-            <span>ADWISE / ИИ</span>
-          </div>
+        <aside class="hero-board" aria-labelledby="board-title">
+          <h2 class="board-title" id="board-title">С чего начать</h2>
+          <div class="board-list"><a class="board-item" href="#brief"><span class="board-when">Пришёл новый бриф</span><strong>Проверить бриф перед стартом</strong></a><a class="board-item" href="#resize"><span class="board-when">Согласован ключевой визуал</span><strong>Адаптировать КВ под разные форматы</strong></a><a class="board-item" href="#check"><span class="board-when">Макет готов к отправке</span><strong>Проверить результат перед сдачей</strong></a></div>
         </aside>
       </div>
     </section>
 
-    <section class="catalog-band" id="catalog">
+    <section class="catalog-band" id="catalog" aria-labelledby="catalog-title">
       <div class="shell">
         <div class="section-head">
           <div>
-            <h2>Каталог инструментов</h2>
-            <p class="section-sub">Только проверенные материалы, которые можно скачать и запустить в работе прямо сейчас.</p>
+            <h2 id="catalog-title">Каталог инструментов</h2>
+            <p class="legend">
+              <span><b class="state beta">Бета</b> можно брать в работу, результат проверяйте</span>
+              <span><b class="state">Демо</b> сначала попробуйте на примере</span>
+            </p>
           </div>
-          <div class="total" aria-live="polite">Найдено <strong id="resultCount">06</strong></div>
+          <div class="total" role="status">Найдено <strong id="resultCount">7</strong></div>
         </div>
 
         <div class="catalog-controls">
           <div class="filters" role="group" aria-label="Направление">
-            <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все <span>06</span></button>
-            <button type="button" class="filter" data-filter="production" aria-pressed="false">Продакшн</button>
-            <button type="button" class="filter" data-filter="analysis" aria-pressed="false">Анализ</button>
-            <button type="button" class="filter" data-filter="clients" aria-pressed="false">Клиенты</button>
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все <span>7</span></button>
+            <button type="button" class="filter" data-filter="production" aria-pressed="false">Продакшн <span>3</span></button><button type="button" class="filter" data-filter="analysis" aria-pressed="false">Анализ <span>2</span></button><button type="button" class="filter" data-filter="clients" aria-pressed="false">Клиенты <span>2</span></button>
           </div>
           <label class="search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-            <span class="sr-only">Поиск по названию или формату</span>
-            <input id="search" type="search" placeholder="Поиск по задаче или формату">
+            <span class="sr-only">Поиск по каталогу</span>
+            <input id="search" type="search" placeholder="Например, ресайзы или бриф" autocomplete="off">
           </label>
         </div>
 
-        <div class="cards" id="cards"></div>
-        <p id="empty" class="empty" hidden>Ничего не нашлось. Попробуйте другое слово или выберите другое направление.</p>
+        <div class="cards" id="cards"><noscript>Чтобы увидеть каталог, включите JavaScript.</noscript></div>
       </div>
     </section>
 
-    <section class="how-band" id="how">
+    <section class="how-band" id="how" aria-labelledby="how-title">
       <div class="shell how-grid">
         <div class="how-intro">
-          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>ПОЛЕЗНО ЗНАТЬ</span></div>
-          <h2>Как это работает<span class="accent-dot">.</span></h2>
-          <p>Каждый инструмент решает одну конкретную рабочую задачу. Откройте инструкцию, подготовьте исходники и сверьте итог перед отправкой.</p>
+          <h2 id="how-title">Как пользоваться<span class="accent-dot">.</span></h2>
+          <p>Понадобятся рабочий ИИ-чат и пара минут, чтобы проверить ответ.</p>
         </div>
         <div class="how-right">
-          <div class="how-steps">
-            <div class="step-card">
-              <span class="step-num">01</span>
-              <strong>Выберите задачу</strong>
-              <p>Отфильтруйте по направлению или найдите инструмент по формату.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">02</span>
-              <strong>Подключите файл</strong>
-              <p>Скачайте пакет или скопируйте готовый запрос в рабочий ИИ-чат.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">03</span>
-              <strong>Проверьте итог</strong>
-              <p>Сверьте макет, цифры и формулировки перед сдачей команде или клиенту.</p>
-            </div>
-          </div>
-          <div class="how-note">
-            <strong>Как читать версии:</strong> Демо - попробовать на примере. Бета - использовать на своей задаче с ручной проверкой. Номер рядом с меткой показывает версию файла.
-          </div>
+          <ol class="how-steps">
+            <li class="step-card">
+              <strong>Откройте инструмент</strong>
+              <p>Внутри короткая инструкция и готовый текст.</p>
+            </li>
+            <li class="step-card">
+              <strong>Добавьте материалы</strong>
+              <p>Вставьте текст в ИИ-чат и приложите макет, бриф или требования площадки.</p>
+            </li>
+            <li class="step-card">
+              <strong>Проверьте ответ</strong>
+              <p>Сверьте цифры, надписи и детали продукта с оригиналом. В них ИИ ошибается чаще всего.</p>
+            </li>
+          </ol>
+          <p class="how-note"><strong>Материалы клиента.</strong> До публикации макет закрыт для посторонних. Спросите у аккаунта, можно ли загружать его в ИИ-сервис.</p>
         </div>
       </div>
     </section>
@@ -159,13 +120,13 @@
   <footer class="footer">
     <div class="shell footer-grid">
       <div class="footer-brand">
-        <img src="assets/new_logo_yellow.png" alt="ADWISE">
+        <img src="assets/new_logo_yellow.png" alt="ADWISE" width="59" height="30">
         <p>Знаем, что делать. Вместе.</p>
       </div>
       <div class="footer-col">
         <h3>Разделы</h3>
         <a href="#catalog">Каталог инструментов</a>
-        <a href="#how">Как это работает</a>
+        <a href="#how">Как пользоваться</a>
       </div>
       <div class="footer-col">
         <h3>Направления</h3>
@@ -180,21 +141,14 @@
       </div>
     </div>
     <div class="shell footer-bottom">
-      <span>Внутренняя база знаний команды ADWISE</span>
-      <span>AI Skills Hub</span>
+      <span>Внутренняя база команды ADWISE</span>
+      <span>Обновлено 26 декабря 2026</span>
     </div>
   </footer>
 
-  <dialog id="modal" aria-labelledby="modal-title">
-    <div class="modal-head">
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>ИНСТРУКЦИЯ</span></span>
-      <button type="button" class="close" aria-label="Закрыть инструкцию">×</button>
-    </div>
-    <div id="modal-content"></div>
-  </dialog>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
 
-  <div class="toast" role="status" aria-live="polite"></div>
-  <script src="catalog.js"></script>
-  <script src="app.js"></script>
+  <script src="catalog.js?v=e5811cee"></script>
+  <script src="app.js?v=53e01918"></script>
 </body>
 </html>
