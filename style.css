@@ -20,7 +20,7 @@
 :root {
   --brand: #ffb700;
   --brand-hover: #e6a400;
-  --brand-tint: #fff1c2;
+  --error: #c4281c;
   --abyss: #000710;
   --ink: #000000;
   --paper: #ffffff;
@@ -85,8 +85,7 @@ button, a, label { touch-action: manipulation; -webkit-tap-highlight-color: tran
 .btn-outline { background: var(--paper); color: var(--ink); border-color: var(--mist); }
 .btn-outline:hover { border-color: var(--ink); }
 .link { min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.state { display: inline-flex; padding: 3px 9px; border-radius: var(--radius-tag); background: var(--fog); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
-.state.beta { background: var(--brand-tint); }
+.state { color: var(--graphite); font-size: 13px; white-space: nowrap; }
 .caption { font-size: 13px; color: var(--graphite); }
 .label { display: block; font-size: 13px; font-weight: 600; }
 
@@ -171,6 +170,27 @@ legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
 .prompt { display: block; margin-top: 20px; font-size: 14px; font-weight: 600; }
 .prompt textarea { display: block; width: 100%; margin-top: 8px; padding: 14px; border: 1px solid var(--mist); border-radius: var(--radius); background: var(--fog); color: var(--ink); font-size: 14px; font-weight: 400; line-height: 1.5; resize: vertical; }
 .prompt textarea:focus { background: var(--paper); border-color: var(--ink); outline: 0; box-shadow: 0 0 0 1px var(--ink); }
+
+/* Поля, пример и подсказка после копирования */
+.archive { margin: -8px 0 20px 34px; font-size: 14px; color: var(--graphite); }
+.fields { display: grid; gap: 14px; margin-bottom: 16px; }
+.field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.field input, .field textarea { display: block; width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--mist); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.4; resize: vertical; }
+.field input::placeholder { color: var(--graphite); opacity: 1; }
+.field input:focus, .field textarea:focus { border-color: var(--ink); outline: 0; box-shadow: 0 0 0 1px var(--ink); }
+.field [aria-invalid] { border-color: var(--error); }
+.field-note { margin-top: 6px; font-size: 13px; color: var(--graphite); }
+.field-note:empty { display: none; }
+.field [aria-invalid] + .field-note { color: var(--error); }
+.more { margin-bottom: 16px; border-block: 1px solid var(--hairline); }
+.more + .more { border-top: 0; }
+.more summary { min-height: 44px; padding: 11px 0; font-size: 14px; font-weight: 600; cursor: pointer; }
+.more h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 600; }
+.sample { margin-bottom: 14px; padding: 14px; border-radius: var(--radius); background: var(--fog); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.after { padding: 12px 28px 0; border-top: 1px solid var(--hairline); font-size: 14px; }
+.after:not([hidden]) + .modal-actions { border-top: 0; }
+.chats { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.chats .link { display: inline-flex; align-items: center; min-height: 44px; }
 .modal-actions { display: flex; gap: 10px; padding: 16px 28px 20px; border-top: 1px solid var(--hairline); }
 .modal-actions [data-copy] { min-width: 214px; }
 
@@ -201,6 +221,7 @@ legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
   .modal-body { padding: 0 20px 20px; }
   .modal-title { font-size: 22px; }
   .prompt textarea { font-size: 16px; }
+  .after { padding: 10px 20px 0; }
   .modal-actions { padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
   .modal-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
   .modal-actions [data-copy] { flex-grow: 1.5; min-width: 0; }

@@ -31,7 +31,7 @@
     <article class="card">
       <div class="card-top">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true">${ICONS[t.id] || ICONS.brief}</svg></span>
-        <span class="state ${t.stateKey}">${esc(t.state)}</span>
+        <span class="state">${esc(t.version)}</span>
       </div>
       <p class="caption">${esc(t.kind)} · ${esc(t.categoryLabel.toLowerCase())}</p>
       <h3>${esc(t.title)}</h3>
@@ -118,19 +118,39 @@
     return {box, all, format: () => formats.length ? tool.groups[state.group].title : ''};
   }
 
-  /* Что попадёт в буфер: остаток чек-листа или запрос с отметками по брифу. */
+  /* Поля, которые дописываются в конец запроса. Нигде не сохраняются. */
+  const fieldHtml = f => `
+    <div class="field">
+      <label for="f-${f.id}">${esc(f.label)}</label>
+      ${f.rows ? `<textarea id="f-${f.id}" rows="${f.rows}" aria-describedby="n-${f.id}"></textarea>`
+               : `<input id="f-${f.id}" type="text" autocomplete="off" placeholder="${esc(f.example || '')}" aria-describedby="n-${f.id}">`}
+      <p class="field-note" id="n-${f.id}">${esc(f.hint || '')}</p>
+    </div>`;
+  const inputOf = f => $('#f-' + f.id, modal);
+  const filled = tool => (tool.fields || []).filter(f => inputOf(f).value.trim());
+  function markMissing(tool) {
+    const missing = (tool.fields || []).filter(f => f.required && !inputOf(f).value.trim());
+    missing.forEach(f => {
+      inputOf(f).setAttribute('aria-invalid', 'true');
+      $('#n-' + f.id, modal).textContent = 'Заполните поле, без него запрос не сработает';
+    });
+    if (missing.length) inputOf(missing[0]).focus();
+    return missing.length > 0;
+  }
+
+  /* Что попадёт в буфер: остаток чек-листа или запрос с отметками и полями. */
   function textToCopy(tool, field, list) {
-    if (!list) return field.value;
+    const own = filled(tool), rows = own.map(f => (tool.fields.length > 1 ? f.label + ': ' : '') + inputOf(f).value.trim());
+    const tail = own.length ? `\n\n${tool.fieldsTitle}\n${rows.join('\n')}` : '';
+    if (!list) return field.value + tail;
     const items = list.all(), left = items.filter(i => !i.done).map(i => i.item);
     if (!field) {
       return left.length ? `Осталось проверить, ${list.format().toLowerCase()}:\n${left.map(i => '- ' + i).join('\n')}`
                          : `${list.format()}: всё проверено, можно отправлять.`;
     }
     const ready = items.filter(i => i.done).map(i => i.item);
-    if (!ready.length) return field.value;
-    const note = `Что видно по брифу.\nЕсть: ${ready.join('; ')}.` + (left.length ? `\nНе хватает: ${left.join('; ')}.` : '');
-    const place = '\nВот входящий бриф';
-    return field.value.includes(place) ? field.value.replace(place, `\n${note}\n${place}`) : `${field.value}\n\n${note}`;
+    const note = ready.length ? `\n\nМенеджер отметил, что в брифе это есть: ${ready.join('; ')}. Сверь с текстом. Остальные темы проверь сам.` : '';
+    return field.value + note + tail;
   }
 
   async function copy(text) {
@@ -146,36 +166,54 @@
 
   // --- Окно инструмента ---
   function open(tool) {
-    const isZip = tool.fmt === 'ZIP', label = tool.prompt ? 'Скопировать запрос' : 'Скопировать остаток';
+    const fileFirst = tool.id === 'resize', label = tool.prompt ? 'Скопировать запрос' : 'Скопировать остаток';
     modal.innerHTML = `
       <div class="modal-head">
-        <span class="state ${tool.stateKey}">${esc(tool.state)}</span>
-        <span class="caption">${esc(tool.kind)} · ${esc(tool.categoryLabel.toLowerCase())}</span>
+        <span class="caption">${esc(tool.kind)} · ${esc(tool.categoryLabel.toLowerCase())} · ${esc(tool.version.toLowerCase())}</span>
         <button type="button" class="close" aria-label="Закрыть">×</button>
       </div>
       <div class="modal-body">
         <h2 class="modal-title" id="modal-title" tabindex="-1" autofocus>${esc(tool.title)}</h2>
         <p class="modal-desc">${esc(tool.what)}</p>
         <ol class="modal-steps">${tool.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
-        <div class="modal-list"></div>
+        ${tool.archive ? `<p class="archive">Для установки скилла целиком: <a class="link" href="${esc(tool.archive)}" download="${esc(tool.archiveName)}">архив ZIP ↓</a></p>` : ''}
+        ${tool.example ? `<details class="more example"><summary>Посмотреть пример</summary>
+          <p class="field-note">Бриф учебный, клиент выдуман. Ответ написал Claude по этому запросу.</p>
+          <h3>Бриф</h3><div class="sample">${esc(tool.example.brief)}</div>
+          <h3>Ответ</h3><div class="sample">${esc(tool.example.answer)}</div></details>` : ''}
+        ${tool.fields ? `<div class="fields">${tool.fields.map(fieldHtml).join('')}</div>` : ''}
+        ${tool.prompt && tool.groups ? '<details class="more"><summary>Отметить, что в брифе уже есть (по желанию)</summary><div class="modal-list"></div></details>' : '<div class="modal-list"></div>'}
         <div class="output"><span class="label">На выходе</span><p>${esc(tool.output)}</p></div>
         ${tool.prompt ? '<label class="prompt"><span>Запрос, можно поправить прямо здесь</span><textarea rows="8" spellcheck="false"></textarea></label>' : ''}
       </div>
+      <div class="after" role="status" hidden></div>
       <div class="modal-actions">
-        <button type="button" class="btn ${isZip ? 'btn-outline' : 'btn-primary'}" data-copy>${label}</button>
-        <a class="btn ${isZip ? 'btn-primary' : 'btn-outline'} download" href="${esc(tool.file)}" download="${esc(tool.name)}">Скачать ${tool.fmt} ↓</a>
-        <span class="sr-only" role="status"></span>
+        <button type="button" class="btn ${fileFirst ? 'btn-outline' : 'btn-primary'}" data-copy>${label}</button>
+        <a class="btn ${fileFirst ? 'btn-primary' : 'btn-outline'} download" href="${esc(tool.file)}" download="${esc(tool.name)}">Скачать ${tool.fmt} ↓</a>
       </div>`;
-    const field = $('textarea', modal), list = tool.groups ? checklist(tool) : null;
+    const field = $('.prompt textarea', modal), list = tool.groups ? checklist(tool) : null;
     if (field) field.value = tool.prompt;
     if (list) $('.modal-list', modal).append(list.box);
-    const button = $('[data-copy]', modal);
+    const button = $('[data-copy]', modal), after = $('.after', modal);
+    // Текст поменялся после копирования: старая подсказка уже неверна
+    $('.modal-body', modal).addEventListener('input', event => {
+      after.hidden = true;
+      const own = (tool.fields || []).find(f => inputOf(f) === event.target);
+      if (!own || !event.target.value.trim()) return;
+      event.target.removeAttribute('aria-invalid');
+      $('#n-' + own.id, modal).textContent = own.hint || '';
+    });
     let timer;
     button.addEventListener('click', async () => {
+      if (markMissing(tool)) { after.hidden = true; return; }
       const done = await copy(textToCopy(tool, field, list));
       const text = done ? 'Скопировано ✓' : 'Не вышло, скачайте файл';
       button.textContent = text;
-      $('[role=status]', modal).textContent = text;
+      after.hidden = false;
+      if (!done) after.textContent = 'Браузер не дал скопировать. Скачайте файл и вставьте текст из него.';
+      else if (!tool.prompt) after.textContent = 'Скопировано. Вставьте список в задачу или в чат с коллегами.';
+      else after.innerHTML = `<p>${esc(tool.afterEmpty && !filled(tool).length ? tool.afterEmpty : tool.after)}</p>
+        <div class="chats">${chats.map(([name, url]) => `<a class="link" href="${url}" target="_blank" rel="noreferrer">${name} ↗</a>`).join('')}</div>`;
       clearTimeout(timer);
       timer = setTimeout(() => { button.textContent = label; }, 2000);
     });
